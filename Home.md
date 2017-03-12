@@ -14,9 +14,11 @@ Things to take in account before going into coding:
 - The viewport doesn't prevent the things to be out if his rect to be rendered, only doesn't show it to you (Bliting still consuming resources).
 
 - In our code the axis of positioning is:
+
 ![](https://github.com/nicobabot/Multi-cameraculling/blob/master/How%20to%20multicameraculling%20Images/Screenshot_1.png?raw=true)
 
 -In the case of the cameras is:
+
 ![](https://github.com/nicobabot/Multi-cameraculling/blob/master/How%20to%20multicameraculling%20Images/Screenshot_2.png?raw=true)
 
 

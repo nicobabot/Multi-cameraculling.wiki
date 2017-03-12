@@ -6,6 +6,7 @@ Introduction to camera culling:
 - In our case, multi-camera culling, our objective will be achieving that optimization for when we have more than one camera. 
 
 
+
 Things to take in account before going into coding:
 
 - Cámara: (iPoint/SDL_Rect) it tell us the point/proportion of the map that we want to show (coordinates are respect the MAP).
@@ -15,3 +16,12 @@ Things to take in account before going into coding:
 (foto)
 -In the case of the cameras is:
 (foto)
+
+
+Steps to follow for testing the camera culling.
+
+- Create 2 or more cameras.
+- Create a viewport for each one.
+- Adapt your Blit function a way that discards all the elements that are out of the camera when printing.
+- In the case you are using a map created with tiles, adapt aswell the function that draws all the tiles (exclude all the calculations for the tiles outside the camera).
+- With a timer or simply observing the dt, compare the final result with the initial one.

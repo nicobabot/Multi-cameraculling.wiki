@@ -13,10 +13,11 @@ Things to take in account before going into coding:
 - Viewport: (SDL_Rect) it tell us wich portion of the screen we want to show when we render. (coordinates are respect the SCREEN).
 - The viewport doesn't prevent the things to be out if his rect to be rendered, only doesn't show it to you (Bliting still consuming resources).
 - In our code the axis of positioning is:
-(foto)
+![](https://github.com/nicobabot/Multi-cameraculling/blob/master/How%20to%20multicameraculling%20Images/Screenshot_1.png?raw=true)
 
 -In the case of the cameras is:
-(foto)
+![](https://github.com/nicobabot/Multi-cameraculling/blob/master/How%20to%20multicameraculling%20Images/Screenshot_2.png?raw=true)
+
 
 
 

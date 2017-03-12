@@ -32,29 +32,31 @@ First you have to have to iterate all the cameras and print the all the textures
 ![](https://github.com/nicobabot/Multi-cameraculling/blob/master/How%20to%20multicameraculling%20Images/Todo7.png?raw=true)
 
 The viewport the only thing that does is showing what is inside of his rectangle but in the function of printing the operations to print a texture that is outside of the rectangle are done and then we are wasting resources. To solve this we have to make two conditions (if) inside the iteration of the cameras (for) to establish that the textures outside the camera will not be printed.
+
+![](https://github.com/nicobabot/Multi-cameraculling/blob/master/How%20to%20multicameraculling%20Images/Todo8.png?raw=true)
+
 Remember as we said before how is the axis of our game and maybe you will need other conditions.
 With this now we should have more than one camera printing the same textures and only printing what is inside of the camera.
 But if you can see the optimization is not already done because we can optimize more.
 We have a map of 150x150 and what we can do is in the function where the map is printed you can solo establish other conditions to reject the part of the map that is outside of the camera. This step will optimize a lot the code.
 This is the function we use to print all the map:
 
-
-
-
-
-
-
-
-
-
-
-
+![](https://github.com/nicobabot/Multi-cameraculling/blob/master/How%20to%20multicameraculling%20Images/Todo9.png?raw=true)
 
 First of all we add an iteration of all the cameras and then between the iteration of the y and the x we need to add two conditions to know if this tile of the map that you are going to print is inside the camera you are iterating or not. With this condition we optimize a lot because we don’t do useless operations.
+
+![](https://github.com/nicobabot/Multi-cameraculling/blob/master/How%20to%20multicameraculling%20Images/Todo10.png?raw=true)
+
 But the problem now is that in the function where we print all the textures we have a for that iterates all the cameras and print all the textures in all the cameras in the game. Now if we have two cameras and we iterate all the cameras where we print the map as you can see in the image we will be printing the map two times for camera. This is because when prints the map for the camera one in the blit we have a for to print all the textures in both cameras, then we are printing the map for the camera one and two at the same time.
 To solve this we adapt the blit function to accept another argument. This argument will be a pointer of camera (Camera*). 
+
+![](https://github.com/nicobabot/Multi-cameraculling/blob/master/How%20to%20multicameraculling%20Images/Todo11.png?raw=true)
+
 This argument (Camera *cam) will be initialized with nullptr. Now the blit camera will have another argument and if you want to print a texture in all the cameras on the game you only need to call the function blit without saying in which camera do you want to print, then the function will print the texture in all the cameras. But if you want to print a texture only in a camera you have to say in what camera you want to print this texture.
 With this we can solve the problem i had explained before because then in the draw of the map al tiles in the map will send alse the camera that is iterating and it will only print this tile of the map in this camera. 
+
+![](https://github.com/nicobabot/Multi-cameraculling/blob/master/How%20to%20multicameraculling%20Images/Todo12.png?raw=true)
+
 As you can see at the end on the function blit we send the camera we are iterating and this tile of the map will be printed only in the camera we are sending.
 
 And in the function blit you should add a condition to see if the camera is nullptr or not. If it's nullptr you will print the texture in all cameras as we modify before the blit. If the camera is not nullptr you will only print  the texture in the camera that the function have received. 

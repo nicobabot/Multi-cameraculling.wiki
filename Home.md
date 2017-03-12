@@ -14,8 +14,10 @@ Things to take in account before going into coding:
 - The viewport doesn't prevent the things to be out if his rect to be rendered, only doesn't show it to you (Bliting still consuming resources).
 - In our code the axis of positioning is:
 (foto)
+
 -In the case of the cameras is:
 (foto)
+
 
 
 Steps to follow for testing the camera culling.
